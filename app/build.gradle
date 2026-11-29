@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.dyintv.probe'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.dyintv.probe"
+        minSdk 23
+        targetSdk 34
+        versionCode 18
+        versionName "0.6.5"
+    }
+
+    // 不混淆：出问题时日志和堆栈要能直接看
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+
+    // 让界面直接读 BuildConfig.VERSION_NAME，避免版本号在多处手写后漂移
+    buildFeatures {
+        buildConfig true
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/LICENSE*', 'META-INF/NOTICE*', 'META-INF/*.kotlin_module']
+        }
+    }
+}
+
+dependencies {
+    // 只用 exoplayer 核心 + ui（要它的 PlayerView 处理等比缩放），不要 dash/hls
+    implementation 'androidx.media3:media3-exoplayer:1.4.1'
+    implementation 'androidx.media3:media3-ui:1.4.1'
+}
